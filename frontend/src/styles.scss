@@ -1,0 +1,121 @@
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$orange-palette,
+        tertiary: mat.$yellow-palette,
+      ),
+      typography: Inter,
+      density: 0,
+    )
+  );
+}
+
+body {
+  color-scheme: dark;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===== Global Styles ===== */
+
+:root {
+  --fuska-primary: #FF8C00;
+  --fuska-primary-light: #FFB347;
+  --fuska-primary-dark: #CC7000;
+  --fuska-accent: #FFC107;
+  --fuska-bg-dark: #121212;
+  --fuska-bg-card: #1E1E1E;
+  --fuska-bg-surface: #2D2D2D;
+  --fuska-text: #FFFFFF;
+  --fuska-text-secondary: #B3B3B3;
+  --fuska-success: #4CAF50;
+  --fuska-warning: #FF9800;
+  --fuska-danger: #F44336;
+  --fuska-info: #2196F3;
+  --fuska-pending: #FF9800;
+  --fuska-preparing: #2196F3;
+  --fuska-ready: #4CAF50;
+  --fuska-served: #9E9E9E;
+  --fuska-cancelled: #F44336;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--fuska-bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--fuska-primary-dark);
+  border-radius: 3px;
+}
+
+/* Mat dialog dark theme */
+.mat-mdc-dialog-container {
+  --mdc-dialog-container-color: var(--fuska-bg-card) !important;
+}
+
+/* Snackbar */
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: var(--fuska-bg-surface) !important;
+}
+
+/* Touch-friendly button overrides for POS */
+.pos-btn {
+  min-height: 72px !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+  transition: all 0.2s ease !important;
+}
+
+.pos-btn:active {
+  transform: scale(0.96);
+}
+
+/* Status badge classes */
+.status-pending { color: var(--fuska-pending) !important; }
+.status-preparing { color: var(--fuska-preparing) !important; }
+.status-ready { color: var(--fuska-ready) !important; }
+.status-served { color: var(--fuska-served) !important; }
+.status-cancelled { color: var(--fuska-cancelled) !important; }
+
+.bg-pending { background-color: var(--fuska-pending) !important; color: #000 !important; }
+.bg-preparing { background-color: var(--fuska-preparing) !important; color: #fff !important; }
+.bg-ready { background-color: var(--fuska-ready) !important; color: #fff !important; }
+.bg-served { background-color: var(--fuska-served) !important; color: #fff !important; }
+.bg-cancelled { background-color: var(--fuska-cancelled) !important; color: #fff !important; }
+
+/* Animation keyframes */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
